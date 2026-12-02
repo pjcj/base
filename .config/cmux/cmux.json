@@ -24,7 +24,9 @@
   "sidebar": {
     "wrapWorkspaceTitles": true,
     // Off until cmux prunes dead ports - stale test-server ports pile up.
-    "showPorts": false
+    "showPorts": false,
+    // orange. The default blue badge is easy to miss.
+    "notificationBadgeColor": "#cb4b16"
   },
 
   "sidebarAppearance": {
