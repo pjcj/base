@@ -328,7 +328,9 @@ cask "dropbox"
 cask "element"
 # Web browser
 cask "firefox"
+# Monospaced typeface by Raph Levien
 cask "font-inconsolata"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
@@ -401,6 +403,7 @@ mas "GarageBand", id: 682658836
 mas "iMovie", id: 408981434
 mas "Keynote", id: 409183694
 mas "Numbers", id: 409203825
+mas "Numbers", id: 361304891
 mas "Pages", id: 409201541
 mas "Tailscale", id: 1475387142
 go "golang.org/x/tools/cmd/auth/authtest"
