@@ -55,9 +55,10 @@ if [[ $EUID -ne 0 ]]; then
   if [[ -n $_brew_bin ]]; then
     _brew_mtime=$(stat -f%m "$_brew_bin" 2>/dev/null \
       || stat -c%Y "$_brew_bin" 2>/dev/null)
+    # brew shellenv prints nothing when Homebrew is first on PATH
     _source_cached ~/.cache/zsh/brew_shellenv \
       "$_brew_bin $_brew_mtime" \
-      $_brew_bin shellenv
+      env PATH=/usr/bin:/bin $_brew_bin shellenv
     unset _brew_mtime
   fi
   unset _brew_bin
