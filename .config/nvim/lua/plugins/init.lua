@@ -5,7 +5,8 @@ vim.opt.termguicolors = true
 
 -- Helper function for AI plugin enablement
 local function using_ai()
-  return vim.env.ENABLE_AI_PLUGINS and vim.env.ENABLE_AI_PLUGINS ~= "0"
+  local v = vim.env.ENABLE_AI_PLUGINS
+  return v ~= nil and v ~= "0"
 end
 
 -- Make using_ai available globally for plugin configs
