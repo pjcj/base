@@ -8,7 +8,7 @@ autocmd("TextYankPost", {
   group = "yank_highlight",
   pattern = "*",
   callback = function()
-    vim.highlight.on_yank({ higroup = "Cursor", timeout = 1000 })
+    (vim.hl.hl_op or vim.hl.on_yank)({ higroup = "Cursor", timeout = 1000 })
   end,
 })
 
