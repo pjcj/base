@@ -236,7 +236,7 @@ return {
 
   -- Highlight text additions and deletions
   {
-    "aileot/emission.nvim",
+    "aileot/ephemeral-diff.nvim",
     event = "UIEnter",
     opts = {
       highlight = {
