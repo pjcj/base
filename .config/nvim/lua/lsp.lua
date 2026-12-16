@@ -144,6 +144,30 @@ vim.lsp.config.golangci_lint_ls = {
     "go.mod",
     ".git",
   },
+  init_options = {
+    command = {
+      "golangci-lint",
+      "run",
+      "--output.text.path=",
+      "--output.tab.path=",
+      "--output.html.path=",
+      "--output.checkstyle.path=",
+      "--output.junit-xml.path=",
+      "--output.teamcity.path=",
+      "--output.sarif.path=",
+      "--show-stats=false",
+      "--output.json.path=stdout",
+    },
+  },
+  -- golangci-lint v1 takes a different flag for JSON output
+  before_init = function(_, config)
+    if vim.fn.executable("golangci-lint") ~= 1 then return end
+    local version = vim.system({ "golangci-lint", "version" }):wait()
+    if version.stdout:match("version v?1%.") then
+      config.init_options.command =
+        { "golangci-lint", "run", "--out-format", "json" }
+    end
+  end,
 }
 
 vim.lsp.config.gopls = {
