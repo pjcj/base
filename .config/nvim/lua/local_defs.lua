@@ -1,3 +1,5 @@
+--# selene: allow(mixed_table)
+
 local local_defs = {
   map = {
     defmap = { noremap = true, silent = true }, -- default map options,
@@ -126,26 +128,21 @@ local_defs.fn.set_buffer_settings = function()
     end
 
     if ft == "go" then
-      wk.register({
-        ["<leader>"] = {
-          ["o"] = {
-            name = "+go",
-            a = { ":GoAlt<cr>", "alt" },
-            c = { ":GoCmt<cr>", "comment" },
-            e = { ":GoIfErr<cr>", "iferr" },
-            f = { ":GoFmt<cr>", "fmt" },
-            F = { ":GoFmt -a<cr>", "fmt all" },
-            l = { ":GoLint<cr>", "lint" },
-            n = { ":GoRename<cr>", "rename" },
-            g = {
-              name = "+tag",
-              a = { ":GoAddTag<cr>", "add" },
-              c = { ":GoClearg<cr>", "clear" },
-              r = { ":GoRmTag<cr>", "remove" },
-            },
-          },
-        },
-      }, { buffer = 0, mode = "n" })
+      wk.add({
+        buffer = 0,
+        { "<leader>o", group = "go" },
+        { "<leader>oa", ":GoAlt<cr>", desc = "alt" },
+        { "<leader>oc", ":GoCmt<cr>", desc = "comment" },
+        { "<leader>oe", ":GoIfErr<cr>", desc = "iferr" },
+        { "<leader>of", ":GoFmt<cr>", desc = "fmt" },
+        { "<leader>oF", ":GoFmt -a<cr>", desc = "fmt all" },
+        { "<leader>ol", ":GoLint<cr>", desc = "lint" },
+        { "<leader>on", ":GoRename<cr>", desc = "rename" },
+        { "<leader>og", group = "tag" },
+        { "<leader>oga", ":GoAddTag<cr>", desc = "add" },
+        { "<leader>ogc", ":GoClearg<cr>", desc = "clear" },
+        { "<leader>ogr", ":GoRmTag<cr>", desc = "remove" },
+      })
     end
     return
   end
