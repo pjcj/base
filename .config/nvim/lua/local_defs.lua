@@ -157,7 +157,7 @@ local_defs.fn.set_buffer_settings = function()
   lopt.expandtab = true
 
   if ft == "gitcommit" then
-    lopt.colorcolumn = { 50, 72 }
+    lopt.colorcolumn = "50,72"
     lopt.textwidth = 72
     lopt.spell = true
     lopt.spelllang = "en_gb"
